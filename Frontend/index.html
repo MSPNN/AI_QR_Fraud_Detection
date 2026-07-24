@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI QR Fraud Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>AI QR Fraud Detection System</h1>
+
+    <input type="text" id="qrData" placeholder="Enter URL">
+
+    <button onclick="scanQR()">Scan QR</button>
+
+    <br><br>
+
+    <input type="file" id="qrImage" accept="image/*">
+
+    <button onclick="scanImage()">Scan QR Image</button>
+
+    <br><br>
+
+    <button onclick="loadHistory()">View Scan History</button>
+
+    <hr>
+
+    <h2 id="result"></h2>
+
+    <h3 id="risk"></h3>
+
+    <p id="reason"></p>
+
+    <hr>
+
+    <table border="1" id="historyTable">
+        <thead>
+            <tr>
+                <th>QR Data</th>
+                <th>AI Prediction</th>
+                <th>Risk Score</th>
+                <th>Scan Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
