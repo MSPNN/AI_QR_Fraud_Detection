@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import joblib
 import numpy as np
@@ -7,7 +7,11 @@ import sqlite3
 from qr_scanner import scan_qr
 from google_safe_browsing import check_url
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="../Frontend",
+    static_url_path=""
+)
 CORS(app)
 
 # Load AI Model
@@ -16,8 +20,7 @@ model = joblib.load("../AI_Model/qr_model.pkl")
 
 @app.route('/')
 def home():
-    return "AI QR Fraud Detection Backend is Running!"
-
+    return send_from_directory(app.static_folder, "index.html")
 
 # -------------------------------------
 # Manual URL Scan
