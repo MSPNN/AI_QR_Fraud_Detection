@@ -1,25 +1,164 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
 body{
-    font-family: Arial;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
     text-align:center;
-    margin-top:80px;
+    color:white;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:18px;
+    opacity:.9;
+}
+
+.main-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.card h2{
+    color:#1e3c72;
+    margin-bottom:20px;
+}
+
+input[type=text]{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input[type=file]{
+    width:100%;
+    margin:15px 0;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#1e88e5;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1565c0;
+}
+
+.result-box{
+    background:#f8f9fa;
+    border-left:6px solid #1e88e5;
+    padding:20px;
+    border-radius:10px;
+    min-height:220px;
+}
+
+#result{
+    color:#1e3c72;
+    margin-bottom:15px;
+}
+
+#risk{
+    color:#d32f2f;
+    margin-bottom:15px;
+}
+
+#reason{
+    color:#444;
+    line-height:1.7;
+}
+
+.history-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.history-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#1e3c72;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:nth-child(even){
     background:#f2f2f2;
 }
 
-input{
-    width:350px;
-    padding:10px;
+tr:hover{
+    background:#e3f2fd;
 }
 
-button{
-    padding:10px 20px;
-    margin-left:10px;
-    cursor:pointer;
+hr{
+    margin:20px 0;
 }
 
-h2{
-    color:green;
+@media(max-width:900px){
+
+.main-grid{
+
+grid-template-columns:1fr;
+
 }
 
-h3{
-    color:red;
+.header h1{
+
+font-size:30px;
+
+}
+
 }

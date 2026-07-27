@@ -6,6 +6,7 @@ import sqlite3
 
 from qr_scanner import scan_qr
 from google_safe_browsing import check_url
+print("Strated")
 
 app = Flask(
     __name__,
@@ -215,4 +216,5 @@ def history():
 
 
 if __name__ == "__main__":
+    print("Running Flask...")
     app.run(debug=True)

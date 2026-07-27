@@ -24,15 +24,33 @@ async function scanQR() {
 
         const data = await response.json();
 
-        document.getElementById("result").innerHTML =
-            `
-            <h2>AI Prediction: ${data.ai_prediction}</h2>
-            <h3>Google Safe Browsing: ${data.google_result}</h3>
-            <h3>Risk Score: ${data.risk_score}%</h3>
-            <p><b>Reasons:</b><br>${data.reasons.join("<br>")}</p>
-            `;
+        document.getElementById("result").innerHTML = `
+            <div style="padding:15px;border-radius:10px;background:#ffffff">
 
-    } catch (error) {
+                <h2>🔗 Scanned URL</h2>
+                <p>${data.qr_data}</p>
+
+                <hr>
+
+                <h2>🤖 AI Prediction</h2>
+                <h3 style="color:${data.ai_prediction.includes("Safe") ? "green" : "red"}">
+                    ${data.ai_prediction}
+                </h3>
+
+                <h2>🛡 Google Safe Browsing</h2>
+                <h3>${data.google_result}</h3>
+
+                <h2>📊 Risk Score</h2>
+                <h3>${data.risk_score}%</h3>
+
+                <h2>📋 Detection Reasons</h2>
+                <p>${data.reasons.join("<br>")}</p>
+
+            </div>
+        `;
+
+    }
+    catch(error){
 
         alert("Backend Error");
         console.log(error);
@@ -40,6 +58,7 @@ async function scanQR() {
     }
 
 }
+
 
 
 // ---------------------------
@@ -49,42 +68,63 @@ async function scanImage() {
 
     const fileInput = document.getElementById("qrImage");
 
-    if (fileInput.files.length === 0) {
-        alert("Choose a QR Image");
+    if(fileInput.files.length===0){
+
+        alert("Choose QR Image");
         return;
+
     }
 
-    const formData = new FormData();
+    const formData=new FormData();
 
-    formData.append("image", fileInput.files[0]);
+    formData.append("image",fileInput.files[0]);
 
-    try {
+    try{
 
-        const response = await fetch("http://127.0.0.1:5000/scan-image", {
-            method: "POST",
-            body: formData
+        const response=await fetch("http://127.0.0.1:5000/scan-image",{
+
+            method:"POST",
+            body:formData
+
         });
 
-        const data = await response.json();
+        const data=await response.json();
 
-        document.getElementById("result").innerHTML =
-            `
-            <h2>QR Data</h2>
+        document.getElementById("result").innerHTML=`
+
+            <div style="padding:15px;border-radius:10px;background:#ffffff">
+
+            <h2>🖼 QR Content</h2>
             <p>${data.qr_data}</p>
 
-            <h2>AI Prediction</h2>
-            <p>${data.ai_prediction}</p>
+            <hr>
 
-            <h2>Google Safe Browsing</h2>
-            <p>${data.google_result}</p>
+            <h2>🤖 AI Prediction</h2>
 
-            <h2>Risk Score</h2>
-            <p>${data.risk_score}%</p>
-            `;
+            <h3 style="color:${data.ai_prediction.includes("Safe")?"green":"red"}">
 
-    } catch (error) {
+            ${data.ai_prediction}
+
+            </h3>
+
+            <h2>🛡 Google Safe Browsing</h2>
+
+            <h3>${data.google_result}</h3>
+
+            <h2>📊 Risk Score</h2>
+
+            <h3>${data.risk_score}%</h3>
+
+            </div>
+
+        `;
+
+    }
+
+    catch(error){
 
         alert("Backend Error");
+
         console.log(error);
 
     }
@@ -92,28 +132,40 @@ async function scanImage() {
 }
 
 
+
 // ---------------------------
-// Scan History
+// History
 // ---------------------------
-async function loadHistory() {
+async function loadHistory(){
 
-    const response = await fetch("http://127.0.0.1:5000/history");
+    const response=await fetch("http://127.0.0.1:5000/history");
 
-    const data = await response.json();
+    const data=await response.json();
 
-    const tbody = document.querySelector("#historyTable tbody");
+    const tbody=document.querySelector("#historyTable tbody");
 
-    tbody.innerHTML = "";
+    tbody.innerHTML="";
 
-    data.forEach(item => {
+    data.forEach(item=>{
 
-        tbody.innerHTML += `
+        tbody.innerHTML+=`
+
         <tr>
-            <td>${item.qr_data}</td>
-            <td>${item.ai_prediction}</td>
-            <td>${item.risk_score}</td>
-            <td>${item.scan_time}</td>
+
+        <td>${item.qr_data}</td>
+
+        <td style="color:${item.ai_prediction.includes("Safe")?"green":"red"}">
+
+        ${item.ai_prediction}
+
+        </td>
+
+        <td>${item.risk_score}%</td>
+
+        <td>${item.scan_time}</td>
+
         </tr>
+
         `;
 
     });

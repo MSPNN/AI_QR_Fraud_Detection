@@ -34,6 +34,8 @@ def check_url(url):
     }
 
     response = requests.post(URL, json=body)
+    print(response.status_code)
+    print(response.text)
 
     if response.status_code != 200:
         return "Google API Error"

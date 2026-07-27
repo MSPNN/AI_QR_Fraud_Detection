@@ -1,56 +1,113 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>AI QR Fraud Detection</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI QR Fraud Detection System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>AI QR Fraud Detection System</h1>
+<div class="container">
 
-    <input type="text" id="qrData" placeholder="Enter URL">
+    <div class="header">
+        <h1>🛡 AI QR Fraud Detection System</h1>
+        <p>Scan QR Codes and detect phishing, fraud and malicious links using AI.</p>
+    </div>
 
-    <button onclick="scanQR()">Scan QR</button>
+    <div class="main-grid">
 
-    <br><br>
+        <div class="card">
 
-    <input type="file" id="qrImage" accept="image/*">
+            <h2>📤 Scan QR Code</h2>
 
-    <button onclick="scanImage()">Scan QR Image</button>
+            <input
+                type="text"
+                id="qrData"
+                placeholder="Paste URL here">
 
-    <br><br>
+            <button onclick="scanQR()" class="btn">
+                🔍 Scan URL
+            </button>
 
-    <button onclick="loadHistory()">View Scan History</button>
+            <hr>
 
-    <hr>
+            <input
+                type="file"
+                id="qrImage"
+                accept="image/*">
 
-    <h2 id="result"></h2>
+            <button onclick="scanImage()" class="btn">
+                🖼 Scan QR Image
+            </button>
 
-    <h3 id="risk"></h3>
+        </div>
 
-    <p id="reason"></p>
+        <div class="card">
 
-    <hr>
+            <h2>📊 Scan Result</h2>
 
-    <table border="1" id="historyTable">
-        <thead>
-            <tr>
-                <th>QR Data</th>
-                <th>AI Prediction</th>
-                <th>Risk Score</th>
-                <th>Scan Time</th>
-            </tr>
-        </thead>
+            <div class="result-box">
 
-        <tbody>
+                <h3 id="result">
+                    Waiting for Scan...
+                </h3>
 
-        </tbody>
+                <h3 id="risk"></h3>
 
-    </table>
+                <p id="reason"></p>
 
-    <script src="script.js"></script>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="history-card">
+
+        <div class="history-header">
+
+            <h2>📜 Scan History</h2>
+
+            <button
+                onclick="loadHistory()"
+                class="btn">
+                Refresh
+            </button>
+
+        </div>
+
+        <table id="historyTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>QR Data</th>
+
+                    <th>Prediction</th>
+
+                    <th>Risk</th>
+
+                    <th>Scan Time</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 
