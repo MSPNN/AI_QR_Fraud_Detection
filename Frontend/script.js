@@ -25,32 +25,33 @@ async function scanQR() {
         const data = await response.json();
 
         document.getElementById("result").innerHTML = `
-            <div style="padding:15px;border-radius:10px;background:#ffffff">
+        <div style="padding:15px;border-radius:10px;background:white">
 
-                <h2>🔗 Scanned URL</h2>
-                <p>${data.qr_data}</p>
+            <h2>🔗 QR Content</h2>
+            <p>${data.qr_data}</p>
 
-                <hr>
+            <hr>
 
-                <h2>🤖 AI Prediction</h2>
-                <h3 style="color:${data.ai_prediction.includes("Safe") ? "green" : "red"}">
-                    ${data.ai_prediction}
-                </h3>
+            <h2>🤖 AI Prediction</h2>
+            <h3 style="color:${data.ai_prediction.includes("Safe") ? "green" : "red"}">
+                ${data.ai_prediction}
+            </h3>
 
-                <h2>🛡 Google Safe Browsing</h2>
-                <h3>${data.google_result}</h3>
+            <h2>🛡 Google Safe Browsing</h2>
+            <h3>${data.google_result}</h3>
 
-                <h2>📊 Risk Score</h2>
-                <h3>${data.risk_score}%</h3>
+            <h2>📊 Risk Score</h2>
+            <h3>${data.risk_score}%</h3>
 
-                <h2>📋 Detection Reasons</h2>
-                <p>${data.reasons.join("<br>")}</p>
+            <h2>📋 Detection Reasons</h2>
+            <p>${data.reasons.join("<br>")}</p>
 
-            </div>
+        </div>
         `;
 
-    }
-    catch(error){
+        loadHistory();
+
+    } catch (error) {
 
         alert("Backend Error");
         console.log(error);
@@ -68,31 +69,26 @@ async function scanImage() {
 
     const fileInput = document.getElementById("qrImage");
 
-    if(fileInput.files.length===0){
-
+    if (fileInput.files.length === 0) {
         alert("Choose QR Image");
         return;
-
     }
 
-    const formData=new FormData();
+    const formData = new FormData();
 
-    formData.append("image",fileInput.files[0]);
+    formData.append("image", fileInput.files[0]);
 
-    try{
+    try {
 
-        const response=await fetch("http://127.0.0.1:5000/scan-image",{
-
-            method:"POST",
-            body:formData
-
+        const response = await fetch("http://127.0.0.1:5000/scan-image", {
+            method: "POST",
+            body: formData
         });
 
-        const data=await response.json();
+        const data = await response.json();
 
-        document.getElementById("result").innerHTML=`
-
-            <div style="padding:15px;border-radius:10px;background:#ffffff">
+        document.getElementById("result").innerHTML = `
+        <div style="padding:15px;border-radius:10px;background:white">
 
             <h2>🖼 QR Content</h2>
             <p>${data.qr_data}</p>
@@ -100,31 +96,24 @@ async function scanImage() {
             <hr>
 
             <h2>🤖 AI Prediction</h2>
-
-            <h3 style="color:${data.ai_prediction.includes("Safe")?"green":"red"}">
-
-            ${data.ai_prediction}
-
+            <h3 style="color:${data.ai_prediction.includes("Safe") ? "green" : "red"}">
+                ${data.ai_prediction}
             </h3>
 
             <h2>🛡 Google Safe Browsing</h2>
-
             <h3>${data.google_result}</h3>
 
             <h2>📊 Risk Score</h2>
-
             <h3>${data.risk_score}%</h3>
 
-            </div>
-
+        </div>
         `;
 
-    }
+        loadHistory();
 
-    catch(error){
+    } catch (error) {
 
         alert("Backend Error");
-
         console.log(error);
 
     }
@@ -134,40 +123,87 @@ async function scanImage() {
 
 
 // ---------------------------
-// History
+// Camera QR Scan
 // ---------------------------
-async function loadHistory(){
+function startCamera() {
 
-    const response=await fetch("http://127.0.0.1:5000/history");
+    const html5QrCode = new Html5Qrcode("reader");
 
-    const data=await response.json();
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+        function (decodedText) {
 
-    const tbody=document.querySelector("#historyTable tbody");
+            html5QrCode.stop();
 
-    tbody.innerHTML="";
+            document.getElementById("qrData").value = decodedText;
 
-    data.forEach(item=>{
+            scanQR();
 
-        tbody.innerHTML+=`
+        },
+        function (errorMessage) {
+            // Ignore scan errors
+        }
 
-        <tr>
+    ).catch(err => {
 
-        <td>${item.qr_data}</td>
+        alert("Unable to access camera");
 
-        <td style="color:${item.ai_prediction.includes("Safe")?"green":"red"}">
-
-        ${item.ai_prediction}
-
-        </td>
-
-        <td>${item.risk_score}%</td>
-
-        <td>${item.scan_time}</td>
-
-        </tr>
-
-        `;
+        console.log(err);
 
     });
 
 }
+
+
+
+// ---------------------------
+// Scan History
+// ---------------------------
+async function loadHistory() {
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:5000/history");
+
+        const data = await response.json();
+
+        const tbody = document.querySelector("#historyTable tbody");
+
+        tbody.innerHTML = "";
+
+        data.forEach(item => {
+
+            tbody.innerHTML += `
+            <tr>
+
+                <td>${item.qr_data}</td>
+
+                <td style="color:${item.ai_prediction.includes("Safe") ? "green" : "red"}">
+                    ${item.ai_prediction}
+                </td>
+
+                <td>${item.risk_score}%</td>
+
+                <td>${item.scan_time}</td>
+
+            </tr>
+            `;
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+
+
+// Load history automatically
+window.onload = loadHistory;

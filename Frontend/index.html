@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI QR Fraud Detection System</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
 </head>
 
 <body>
@@ -42,7 +43,10 @@
             <button onclick="scanImage()" class="btn">
                 🖼 Scan QR Image
             </button>
-
+            <button onclick="startCamera()" class="btn">
+              📷 Scan with Camera
+             </button>
+             <div id="reader" style="width:300px; margin-top:20px;"></div>
         </div>
 
         <div class="card">
