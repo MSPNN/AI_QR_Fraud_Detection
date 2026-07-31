@@ -1,118 +1,913 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI QR Fraud Detection System</title>
+
+    <title>AI QR Fraud Detection</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- QR Scanner Library -->
     <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-    <div class="header">
-        <h1>🛡 AI QR Fraud Detection System</h1>
-        <p>Scan QR Codes and detect phishing, fraud and malicious links using AI.</p>
-    </div>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
 
-    <div class="main-grid">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
 
-        <div class="card">
-
-            <h2>📤 Scan QR Code</h2>
-
-            <input
-                type="text"
-                id="qrData"
-                placeholder="Paste URL here">
-
-            <button onclick="scanQR()" class="btn">
-                🔍 Scan URL
-            </button>
-
-            <hr>
-
-            <input
-                type="file"
-                id="qrImage"
-                accept="image/*">
-
-            <button onclick="scanImage()" class="btn">
-                🖼 Scan QR Image
-            </button>
-            <button onclick="startCamera()" class="btn">
-              📷 Scan with Camera
-             </button>
-             <div id="reader" style="width:300px; margin-top:20px;"></div>
+            <div>
+                <h2>AI QR</h2>
+                <span>FRAUD DETECTION</span>
+            </div>
         </div>
 
-        <div class="card">
+        <nav class="menu">
 
-            <h2>📊 Scan Result</h2>
+            <button class="menu-item active" onclick="showSection('dashboard', this)">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </button>
 
-            <div class="result-box">
+            <button class="menu-item" onclick="showSection('scanner', this)">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Scan QR Code</span>
+            </button>
 
-                <h3 id="result">
-                    Waiting for Scan...
-                </h3>
+            <button class="menu-item" onclick="showSection('history', this)">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Scan History</span>
+            </button>
 
-                <h3 id="risk"></h3>
+            <button class="menu-item" onclick="showSection('analysis', this)">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>URL Analysis</span>
+            </button>
 
-                <p id="reason"></p>
+            <button class="menu-item" onclick="showSection('statistics', this)">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Statistics</span>
+            </button>
+
+            <button class="menu-item" onclick="showSection('threatmap', this)">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Threat Map</span>
+            </button>
+
+            <button class="menu-item" onclick="showSection('settings', this)">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-tip">
+            <div class="tip-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Stay Safe</h3>
+
+            <p>
+                Always verify unknown QR codes before opening links.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="top-left">
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="top-right">
+
+                <button class="icon-button" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="icon-button notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </button>
+
+                <div class="user">
+                    <div class="user-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
 
             </div>
 
-        </div>
+        </header>
 
-    </div>
 
-    <div class="history-card">
+        <!-- ================= DASHBOARD ================= -->
+        <section id="dashboard" class="section active-section">
 
-        <div class="history-header">
+            <div class="welcome">
+                <div>
+                    <h2>Security Dashboard</h2>
+                    <p>Monitor QR codes, URLs and fraud detection activity.</p>
+                </div>
 
-            <h2>📜 Scan History</h2>
+                <button class="primary-btn" onclick="showSection('scanner')">
+                    <i class="fa-solid fa-qrcode"></i>
+                    Scan QR
+                </button>
+            </div>
 
-            <button
-                onclick="loadHistory()"
-                class="btn">
-                Refresh
-            </button>
 
-        </div>
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
 
-        <table id="historyTable">
+                <div class="stat-card blue">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
 
-            <thead>
+                    <div>
+                        <span>Total Scans</span>
+                        <h2 id="totalScans">1,248</h2>
+                        <small>↑ 18.6% this week</small>
+                    </div>
+                </div>
 
-                <tr>
 
-                    <th>QR Data</th>
+                <div class="stat-card green">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
 
-                    <th>Prediction</th>
+                    <div>
+                        <span>Safe</span>
+                        <h2 id="safeScans">856</h2>
+                        <small>↑ 22.4% this week</small>
+                    </div>
+                </div>
 
-                    <th>Risk</th>
 
-                    <th>Scan Time</th>
+                <div class="stat-card orange">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
 
-                </tr>
+                    <div>
+                        <span>Suspicious</span>
+                        <h2 id="suspiciousScans">278</h2>
+                        <small>↑ 12.7% this week</small>
+                    </div>
+                </div>
 
-            </thead>
 
-            <tbody>
+                <div class="stat-card red">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-skull-crossbones"></i>
+                    </div>
 
-            </tbody>
+                    <div>
+                        <span>Fraud / High Risk</span>
+                        <h2 id="fraudScans">114</h2>
+                        <small>↑ 8.3% this week</small>
+                    </div>
+                </div>
 
-        </table>
 
-    </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div>
+                        <span>AI Accuracy</span>
+                        <h2>96.7%</h2>
+                        <small>↑ 2.1% this week</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SCANNER + RESULT -->
+            <div class="dashboard-grid">
+
+                <!-- SCANNER -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Scan QR Code</h2>
+                            <p>Analyze QR codes for phishing and fraud.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="tabs">
+
+                        <button class="tab active" onclick="openScannerTab('camera', this)">
+                            Scan QR
+                        </button>
+
+                        <button class="tab" onclick="openScannerTab('upload', this)">
+                            Upload Image
+                        </button>
+
+                        <button class="tab" onclick="openScannerTab('url', this)">
+                            Paste URL
+                        </button>
+
+                    </div>
+
+
+                    <!-- CAMERA -->
+                    <div id="cameraTab" class="scanner-tab">
+
+                        <div id="reader"></div>
+
+                        <button class="primary-btn full-btn" onclick="startCamera()">
+                            <i class="fa-solid fa-camera"></i>
+                            Start Camera
+                        </button>
+
+                    </div>
+
+
+                    <!-- UPLOAD -->
+                    <div id="uploadTab" class="scanner-tab hidden">
+
+                        <div class="upload-box"
+                             onclick="document.getElementById('qrFile').click()">
+
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                            <h3>Upload QR Image</h3>
+
+                            <p>Click or drag & drop an image here</p>
+
+                            <small>PNG, JPG, JPEG • Max 5 MB</small>
+
+                        </div>
+
+                        <input type="file"
+                               id="qrFile"
+                               accept="image/png,image/jpeg,image/jpg"
+                               hidden
+                               onchange="scanUploadedQR(event)">
+
+                    </div>
+
+
+                    <!-- URL -->
+                    <div id="urlTab" class="scanner-tab hidden">
+
+                        <label>Enter QR destination URL</label>
+
+                        <div class="url-input">
+
+                            <i class="fa-solid fa-link"></i>
+
+                            <input
+                                type="url"
+                                id="urlInput"
+                                placeholder="https://example.com">
+
+                        </div>
+
+                        <button class="primary-btn full-btn"
+                                onclick="analyzeURL()">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Analyze URL
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+                <div class="panel result-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Latest Scan Result</h2>
+                            <p id="scanTime">Ready for analysis</p>
+                        </div>
+
+                    </div>
+
+
+                    <div id="resultBox" class="result-box neutral">
+
+                        <div class="result-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="result-content">
+
+                            <h1 id="resultTitle">READY TO SCAN</h1>
+
+                            <p id="resultSubtitle">
+                                Scan a QR code or analyze a URL.
+                            </p>
+
+                            <div class="risk-section">
+
+                                <div class="risk-title">
+                                    <span>Risk Score</span>
+                                    <strong id="riskScore">--/100</strong>
+                                </div>
+
+                                <div class="risk-bar">
+                                    <div id="riskFill"></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="checks" id="checks">
+
+                        <div class="check">
+                            <i class="fa-solid fa-circle-question"></i>
+
+                            <div>
+                                <strong>Analysis Status</strong>
+                                <span>Waiting for QR scan</span>
+                            </div>
+                        </div>
+
+                        <div class="check">
+                            <i class="fa-solid fa-link"></i>
+
+                            <div>
+                                <strong>URL Status</strong>
+                                <span>Not analyzed</span>
+                            </div>
+                        </div>
+
+                        <div class="check">
+                            <i class="fa-solid fa-shield"></i>
+
+                            <div>
+                                <strong>Security Check</strong>
+                                <span>Waiting for result</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOWER DASHBOARD -->
+            <div class="lower-grid">
+
+                <!-- HISTORY -->
+                <div class="panel history-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Recent Scan History</h2>
+                            <p>Latest QR security checks</p>
+                        </div>
+
+                        <button class="text-btn"
+                                onclick="showSection('history')">
+                            View All
+                        </button>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Scanned Data</th>
+                                    <th>Result</th>
+                                    <th>Risk</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTable">
+
+                                <tr>
+                                    <td><span class="dot green-dot"></span></td>
+                                    <td>https://www.google.com</td>
+                                    <td><span class="badge safe">SAFE</span></td>
+                                    <td>8/100</td>
+                                    <td>08:42 PM</td>
+                                </tr>
+
+                                <tr>
+                                    <td><span class="dot red-dot"></span></td>
+                                    <td>http://unknown-site.com/login</td>
+                                    <td><span class="badge danger">HIGH RISK</span></td>
+                                    <td>92/100</td>
+                                    <td>08:45 PM</td>
+                                </tr>
+
+                                <tr>
+                                    <td><span class="dot orange-dot"></span></td>
+                                    <td>https://example.com/verify</td>
+                                    <td><span class="badge warning">SUSPICIOUS</span></td>
+                                    <td>65/100</td>
+                                    <td>08:47 PM</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHART -->
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Scans Overview</h2>
+                            <p>This week</p>
+                        </div>
+
+                    </div>
+
+                    <div class="donut-area">
+
+                        <div class="donut">
+                            <div>
+                                <strong id="donutTotal">1,248</strong>
+                                <span>Total</span>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+
+                            <div>
+                                <span class="legend-dot safe-bg"></span>
+                                Safe
+                                <strong>68.6%</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot warning-bg"></span>
+                                Suspicious
+                                <strong>22.3%</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot danger-bg"></span>
+                                High Risk
+                                <strong>9.1%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM -->
+            <div class="bottom-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>AI Model Confidence</h2>
+                    </div>
+
+                    <div class="confidence">
+
+                        <div class="confidence-number">
+                            96.7%
+                        </div>
+
+                        <div class="progress">
+                            <div style="width:96.7%"></div>
+                        </div>
+
+                        <small>Model confidence level</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Top Risk Categories</h2>
+                    </div>
+
+                    <div class="risk-category">
+
+                        <div>
+                            <span>Phishing</span>
+                            <strong>45.2%</strong>
+                        </div>
+
+                        <div class="mini-progress">
+                            <div style="width:45.2%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-category">
+
+                        <div>
+                            <span>Malware</span>
+                            <strong>23.7%</strong>
+                        </div>
+
+                        <div class="mini-progress orange-progress">
+                            <div style="width:23.7%"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-category">
+
+                        <div>
+                            <span>Scam</span>
+                            <strong>18.1%</strong>
+                        </div>
+
+                        <div class="mini-progress yellow-progress">
+                            <div style="width:18.1%"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Security Tips</h2>
+                    </div>
+
+                    <ul class="security-tips">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Don't scan unknown QR codes.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Verify URLs before entering passwords.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Check HTTPS before opening links.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Keep your device updated.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SCANNER SECTION ================= -->
+        <section id="scanner" class="section">
+
+            <div class="page-heading">
+                <h2>QR Security Scanner</h2>
+                <p>Scan, upload or analyze a QR destination.</p>
+            </div>
+
+            <div class="scanner-large">
+
+                <div id="readerLarge"></div>
+
+                <button class="primary-btn" onclick="startLargeCamera()">
+                    <i class="fa-solid fa-camera"></i>
+                    Start QR Camera
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HISTORY ================= -->
+        <section id="history" class="section">
+
+            <div class="page-heading">
+                <h2>Scan History</h2>
+                <p>Previously analyzed QR codes and URLs.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>URL / Data</th>
+                                <th>Status</th>
+                                <th>Risk Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="fullHistory">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYSIS ================= -->
+        <section id="analysis" class="section">
+
+            <div class="page-heading">
+
+                <h2>URL Analysis</h2>
+
+                <p>
+                    Inspect URL characteristics and security indicators.
+                </p>
+
+            </div>
+
+            <div class="panel analysis-panel">
+
+                <div class="url-input">
+
+                    <i class="fa-solid fa-link"></i>
+
+                    <input
+                        id="analysisURL"
+                        placeholder="Enter URL for detailed analysis">
+
+                    <button class="primary-btn"
+                            onclick="detailedAnalysis()">
+
+                        Analyze
+
+                    </button>
+
+                </div>
+
+
+                <div id="analysisResult" class="analysis-result">
+
+                    <div class="analysis-placeholder">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                        <h3>No URL analyzed</h3>
+
+                        <p>
+                            Enter a URL above to begin analysis.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+        <section id="statistics" class="section">
+
+            <div class="page-heading">
+
+                <h2>Statistics</h2>
+
+                <p>QR fraud detection statistics.</p>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Scans</span>
+                        <h2>1,248</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Safe</span>
+                        <h2>856</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <span>Suspicious</span>
+                        <h2>278</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-skull"></i>
+                    </div>
+
+                    <div>
+                        <span>Fraud</span>
+                        <h2>114</h2>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= THREAT MAP ================= -->
+        <section id="threatmap" class="section">
+
+            <div class="page-heading">
+
+                <h2>Threat Map</h2>
+
+                <p>Threat activity visualization.</p>
+
+            </div>
+
+            <div class="panel threat-map">
+
+                <div class="fake-map">
+
+                    <div class="map-grid"></div>
+
+                    <div class="threat-point p1"></div>
+                    <div class="threat-point p2"></div>
+                    <div class="threat-point p3"></div>
+                    <div class="threat-point p4"></div>
+
+                    <div class="map-label">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Threat Activity
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+        <section id="settings" class="section">
+
+            <div class="page-heading">
+
+                <h2>Settings</h2>
+
+                <p>Configure application preferences.</p>
+
+            </div>
+
+            <div class="panel settings-panel">
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Dark Mode</strong>
+                        <p>Use the cybersecurity dark interface.</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox"
+                               checked
+                               onchange="toggleTheme()">
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>AI Analysis</strong>
+                        <p>Enable AI-based URL analysis.</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" checked>
+
+                        <span></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </div>
+
+
+<!-- LOADING -->
+<div id="loading" class="loading hidden">
+
+    <div class="loader"></div>
+
+    <h3>Analyzing QR Code...</h3>
+
+    <p>Checking security indicators</p>
+
+</div>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Success</span>
+</div>
+
 
 <script src="script.js"></script>
 
 </body>
-
 </html>

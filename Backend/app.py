@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import joblib
@@ -5,7 +6,7 @@ import numpy as np
 import sqlite3
 
 from qr_scanner import scan_qr
-from google_safe_browsing import check_url
+from google_safe_browsing  import check_url
 
 
 app = Flask(
@@ -34,6 +35,9 @@ def scan():
 
     # Google Safe Browsing
     google_result = check_url(qr_text)
+    if "Unsafe" in google_result:
+      risk_score += 40
+    reasons.append("Malware detected by Google Safe Browsing")
 
     # Feature Extraction
     http = 1 if qr_text.startswith("http://") else 0
